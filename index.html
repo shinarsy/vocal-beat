@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>VocalBeat AI - Nyanyi & Buat Musik</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>VocalBeat <span>Studio</span></h1>
+      <p>Nyanyikan lagumu, pilih genre, musik otomatis mengikuti.</p>
+    </header>
+
+    <!-- STEP 1: REKAM / UNGGAH VOKAL -->
+    <section class="card" id="step-record">
+      <div class="step-badge">1. Rekam Suara Nyanyian</div>
+      
+      <canvas id="visualizer" width="320" height="70"></canvas>
+      <div class="timer" id="record-timer">00:00</div>
+
+      <div class="record-controls">
+        <button id="btn-record" class="btn-primary record-btn">
+          <span class="dot"></span> Mulai Rekam
+        </button>
+        <label class="btn-secondary upload-btn">
+          Unggah Vokal
+          <input type="file" id="audio-upload" accept="audio/*" hidden />
+        </label>
+      </div>
+
+      <div class="metronome-row">
+        <label class="switch-label">
+          <input type="checkbox" id="toggle-metronome" />
+          <span>Metronom Bantu Saat Rekam</span>
+        </label>
+        <span id="detected-info" class="badge-info">Belum ada vokal</span>
+      </div>
+    </section>
+
+    <!-- STEP 2: PILIH GENRE & PENYESUAIAN -->
+    <section class="card" id="step-genre">
+      <div class="step-badge">2. Pilih Genre Musik</div>
+      <div class="genre-grid" id="genre-grid">
+        <button class="genre-card active" data-genre="pop">
+          <span class="icon">🎹</span>
+          <strong>Pop Modern</strong>
+        </button>
+        <button class="genre-card" data-genre="edm">
+          <span class="icon">⚡</span>
+          <strong>EDM / Disco</strong>
+        </button>
+        <button class="genre-card" data-genre="koplo">
+          <span class="icon">🥁</span>
+          <strong>Dangdut / Koplo</strong>
+        </button>
+        <button class="genre-card" data-genre="gamelan">
+          <span class="icon">🎶</span>
+          <strong>Etnik / Gamelan</strong>
+        </button>
+        <button class="genre-card" data-genre="hiphop">
+          <span class="icon">🎧</span>
+          <strong>Hip-Hop / Trap</strong>
+        </button>
+        <button class="genre-card" data-genre="lofi">
+          <span class="icon">☕</span>
+          <strong>Akustik / Lo-Fi</strong>
+        </button>
+      </div>
+
+      <div class="sliders-box">
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="bpm-slider">Tempo (BPM)</label>
+            <span id="bpm-val">110 BPM</span>
+          </div>
+          <input type="range" id="bpm-slider" min="70" max="160" value="110" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="key-select">Nada Dasar (Key)</label>
+          </div>
+          <select id="key-select">
+            <option value="261.63">C Major / Minor</option>
+            <option value="293.66">D Major / Minor</option>
+            <option value="329.63">E Major / Minor</option>
+            <option value="349.23">F Major / Minor</option>
+            <option value="392.00" selected>G Major / Minor</option>
+            <option value="440.00">A Major / Minor</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: GENERATE & MIXER -->
+    <section class="card" id="step-mix">
+      <div class="step-badge">3. Generate & Mix</div>
+      
+      <div class="action-row">
+        <button id="btn-generate" class="btn-accent" disabled>✨ Generate Musik</button>
+        <button id="btn-variation" class="btn-secondary" disabled>🔄 Variasi Baru</button>
+      </div>
+
+      <div class="mixer-controls">
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="vocal-vol">Volume Vokal Kamu</label>
+            <span id="vocal-vol-val">100%</span>
+          </div>
+          <input type="range" id="vocal-vol" min="0" max="1.5" step="0.05" value="1" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="music-vol">Volume Musik AI</label>
+            <span id="music-vol-val">80%</span>
+          </div>
+          <input type="range" id="music-vol" min="0" max="1.5" step="0.05" value="0.8" />
+        </div>
+      </div>
+
+      <div class="playback-row">
+        <button id="btn-play" class="btn-primary" disabled>▶️ Putar Gabungan</button>
+        <button id="btn-stop" class="btn-secondary" disabled>⏹️ Stop</button>
+      </div>
+
+      <button id="btn-export" class="btn-export" disabled>⬇️ Unduh Hasil Lagu (.WAV)</button>
+      <p id="status-msg" class="status-msg">Rekam atau unggah vokalmu terlebih dahulu.</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
